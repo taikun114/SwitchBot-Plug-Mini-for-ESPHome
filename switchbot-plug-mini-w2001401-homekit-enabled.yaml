@@ -251,6 +251,7 @@ sensor:
   # Apparent power
   # Note: This sensor is disabled by default because the accuracy is very low due to the different timing of current and voltage measurements.
   - platform: template
+    id: apparent_power
     name: Apparent Power
     lambda: return id(voltage).state * id(current).state;
     device_class: apparent_power
@@ -263,6 +264,7 @@ sensor:
   # Power factor
   # Note: This sensor is disabled by default because the accuracy is very low due to the different timing of current and voltage measurements.
   - platform: template
+    id: power_factor
     name: Power Factor
     lambda: !lambda |-
       if ((id(wattage).state / (id(voltage).state * id(current).state)) > 1) {
