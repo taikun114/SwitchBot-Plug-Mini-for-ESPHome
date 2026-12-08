@@ -247,6 +247,7 @@ sensor:
   # 皮相電力
   # 注意: 電流と電圧の測定タイミングが異なることから精度が非常に低いため、このセンサーはデフォルトで無効化されています。
   - platform: template
+    id: apparent_power
     name: Apparent Power
     lambda: return id(voltage).state * id(current).state;
     device_class: apparent_power
@@ -259,6 +260,7 @@ sensor:
   # 力率
   # 注意: 電流と電圧の測定タイミングが異なることから精度が非常に低いため、このセンサーはデフォルトで無効化されています。
   - platform: template
+    id: power_factor
     name: Power Factor
     lambda: !lambda |-
       if ((id(wattage).state / (id(voltage).state * id(current).state)) > 1) {
