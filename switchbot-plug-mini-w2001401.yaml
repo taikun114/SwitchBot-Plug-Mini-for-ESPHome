@@ -51,6 +51,7 @@ api:
 # Configuration for OTA (Over-The-Air) updates
 ota:
   - platform: esphome
+    id: ota_esphome
 
 # Configuration for Wi-Fi network
 wifi:
@@ -138,21 +139,25 @@ binary_sensor:
 sensor:
   # Connection strength to Wi-Fi access point
   - platform: wifi_signal
+    id: wifi_signal_sensor
     name: Wi-Fi Signal
     update_interval: 30s
 
   # Time of last power on
   - platform: uptime
+    id: uptime_sensor
     type: timestamp
     name: Uptime
 
   # Internal temperature of Plug Mini
   - platform: internal_temperature
+    id: internal_temperature_sensor
     name: Internal Temperature
     update_interval: 30s
 
   # Power monitoring sensors
   - platform: hlw8012
+    id: hlw8012_sensor
     sel_pin:
       number: GPIO20
       inverted: true
@@ -198,6 +203,7 @@ sensor:
   # Apparent power
   # Note: This sensor is disabled by default because the accuracy is very low due to the different timing of current and voltage measurements.
   - platform: template
+    id: apparent_power
     name: Apparent Power
     lambda: return id(voltage).state * id(current).state;
     device_class: apparent_power
@@ -210,6 +216,7 @@ sensor:
   # Power factor
   # Note: This sensor is disabled by default because the accuracy is very low due to the different timing of current and voltage measurements.
   - platform: template
+    id: power_factor
     name: Power Factor
     lambda: !lambda |-
       if ((id(wattage).state / (id(voltage).state * id(current).state)) > 1) {
@@ -225,6 +232,7 @@ sensor:
 
   # Total daily energy consumption (reset daily at 0 am)
   - platform: total_daily_energy
+    id: total_daily_energy_sensor
     name: Total Daily Energy
     power_id: wattage
     accuracy_decimals: 3 # Number of decimal points
@@ -248,6 +256,7 @@ sensor:
 
   # Total energy consumption since the Plug Mini was first set up with ESPHome
   - platform: integration
+    id: total_energy
     name: Total Energy
     sensor: wattage
     time_unit: h

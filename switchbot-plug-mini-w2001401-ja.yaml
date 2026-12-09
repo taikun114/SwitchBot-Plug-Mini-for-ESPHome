@@ -51,6 +51,7 @@ api:
 # OTA（Over-The-Air）アップデートに関する設定
 ota:
   - platform: esphome
+    id: ota_esphome
 
 # Wi-Fiネットワークに関する設定
 wifi:
@@ -138,21 +139,25 @@ binary_sensor:
 sensor:
   # Wi-Fiアクセスポイントへの接続強度
   - platform: wifi_signal
+    id: wifi_signal_sensor
     name: Wi-Fi Signal
     update_interval: 30s
 
   # 最後に電源を入れた時刻
   - platform: uptime
+    id: uptime_sensor
     type: timestamp
     name: Uptime
 
   # プラグミニの内部温度
   - platform: internal_temperature
+    id: internal_temperature_sensor
     name: Internal Temperature
     update_interval: 30s
 
   # 電力モニタリングセンサー
   - platform: hlw8012
+    id: hlw8012_sensor
     sel_pin:
       number: GPIO20
       inverted: true
@@ -195,6 +200,7 @@ sensor:
   # 皮相電力
   # 注意: 電流と電圧の測定タイミングが異なることから精度が非常に低いため、このセンサーはデフォルトで無効化されています。
   - platform: template
+    id: apparent_power
     name: Apparent Power
     lambda: return id(voltage).state * id(current).state;
     device_class: apparent_power
@@ -207,6 +213,7 @@ sensor:
   # 力率
   # 注意: 電流と電圧の測定タイミングが異なることから精度が非常に低いため、このセンサーはデフォルトで無効化されています。
   - platform: template
+    id: power_factor
     name: Power Factor
     lambda: !lambda |-
       if ((id(wattage).state / (id(voltage).state * id(current).state)) > 1) {
@@ -222,6 +229,7 @@ sensor:
 
   # 一日の累計消費電力量（毎日午前0時にリセットされます）
   - platform: total_daily_energy
+    id: total_daily_energy_sensor
     name: Total Daily Energy
     power_id: wattage
     accuracy_decimals: 3 # 小数点以下の数
@@ -245,6 +253,7 @@ sensor:
 
   # プラグミニを初めてESPHomeで設定してからの累計消費電力量
   - platform: integration
+    id: total_energy
     name: Total Energy
     sensor: wattage
     time_unit: h
