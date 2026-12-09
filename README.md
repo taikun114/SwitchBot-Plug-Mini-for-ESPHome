@@ -236,7 +236,7 @@ In the default configuration file, the configuration for Improv via BLE is as be
 # Configuration to allow Wi-Fi setup using Bluetooth LE
 # Note: Since using this component increases internal temperature,
 # it is recommended to disable (comment out) this component and configure Wi-Fi from the fallback hotspot.
-esp32_improv:
+improv_ble:
   authorizer: none
 
 # ...
@@ -251,7 +251,7 @@ Since the **increase in device temperature will affect product lifetime**, if yo
 # Configuration to allow Wi-Fi setup using Bluetooth LE
 # Note: Since using this component increases internal temperature,
 # it is recommended to disable (comment out) this component and configure Wi-Fi from the fallback hotspot.
-#esp32_improv:
+#improv_ble:
 #  authorizer: none
 
 # ...

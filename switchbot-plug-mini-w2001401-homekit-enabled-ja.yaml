@@ -20,6 +20,7 @@ substitutions:
 
 # ESPHomeに関する設定
 esphome:
+  min_version: 2026.10.0
   name: ${device_name}
   comment: 電力モニタリングスマートフラグ（${model}）
   friendly_name: ${friendly_name}
@@ -96,7 +97,7 @@ captive_portal:
 # Bluetooth LEを使ってWi-Fiをセットアップできるようにする設定
 # 注意: このコンポーネントを使用していると内部温度が上昇するため、
 # このコンポーネントを無効化（コメントアウト）し、フォールバックホットスポットからWi-Fiを設定することをおすすめします。
-esp32_improv:
+improv_ble:
   authorizer: none
 
 # HomeKitブリッジに関する設定
