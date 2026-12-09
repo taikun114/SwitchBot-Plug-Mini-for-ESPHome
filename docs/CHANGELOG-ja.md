@@ -1,6 +1,12 @@
 # SwitchBot プラグミニ for ESPHome 変更ログ
 [English](/CHANGELOG.md) | **日本語**
 
+## 1.3.0
+- 各項目にIDを追加 by @patienttruth （[**#7**](https://github.com/taikun114/SwitchBot-Plug-Mini-for-ESPHome/pull/7)）
+  - パッケージで使用する際に[`!extend`](https://esphome.io/components/packages/#extend)や[`!remove`](https://esphome.io/components/packages/#remove)を使って、項目をカスタマイズ・除外することができるようになりました。
+- `esp32_improv`に関する非推奨警告を修正 by @patienttruth （[**#8**](https://github.com/taikun114/SwitchBot-Plug-Mini-for-ESPHome/issues/8)）
+  - ESPHome 2026.10で追加された`improv_ble`に置き換えられました。機能に変更はありませんが、これにより**最小ESPHomeバージョンが2026.10.0に変更**されました。以前のバージョンのESPHomeをお使いの方は設定ファイルから`min_version`を取り除き、`improv_ble`を`esp32_improv`に変更してご利用ください。
+
 ## 1.2.1
 - `white_led`ラムダの`state`に関する非推奨警告を修正 by @mjoshd （[**#6**](https://github.com/taikun114/SwitchBot-Plug-Mini-for-ESPHome/pull/6)）
 

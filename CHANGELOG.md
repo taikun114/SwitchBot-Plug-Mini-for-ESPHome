@@ -1,6 +1,12 @@
 # SwitchBot Plug Mini for ESPHome Changelog
 **English** | [日本語](docs/CHANGELOG-ja.md)
 
+## 1.3.0
+- Add IDs to configuration entries by @patienttruth ([**#7**](https://github.com/taikun114/SwitchBot-Plug-Mini-for-ESPHome/pull/7))
+  - When using the configuration as a package, you can now customize entries with [`!extend`](https://esphome.io/components/packages/#extend) or exclude them with [`!remove`](https://esphome.io/components/packages/#remove).
+- Fix the deprecation warning for `esp32_improv` by @patienttruth ([**#8**](https://github.com/taikun114/SwitchBot-Plug-Mini-for-ESPHome/issues/8))
+  - The configuration now uses `improv_ble`, introduced in ESPHome 2026.10. The feature works as before, and **the minimum ESPHome version is now 2026.10.0**. If you use an earlier version of ESPHome, remove `min_version` from your configuration file and change `improv_ble` to `esp32_improv`.
+
 ## 1.2.1
 - Fix deprecation warning regarding `state` in `white_led` lambda by @mjoshd ([**#6**](https://github.com/taikun114/SwitchBot-Plug-Mini-for-ESPHome/pull/6))
 
